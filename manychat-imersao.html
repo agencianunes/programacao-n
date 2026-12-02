@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ManyChat Imersão Arthur</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%92%AC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f2ee; --papel:#fffdf9; --tinta:#17150f; --suave:#6a6558; --linha:#e2ddd2;
+    --acento:#1d7a4f; --acentobg:#e6f3ea; --alerta:#a8321f; --alertabg:#fbe7e2; --link:#0a6b57; --ctatexto:#fffdf9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#14130f; --papel:#1c1b16; --tinta:#f0ece2; --suave:#9d978a; --linha:#2e2c25;
+      --acento:#5fc78e; --acentobg:#1b2d22; --alerta:#f08a74; --alertabg:#32201c; --link:#5fd3b4; --ctatexto:#14130f;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#14130f; --papel:#1c1b16; --tinta:#f0ece2; --suave:#9d978a; --linha:#2e2c25;
+    --acento:#5fc78e; --acentobg:#1b2d22; --alerta:#f08a74; --alertabg:#32201c; --link:#5fd3b4; --ctatexto:#14130f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tinta);
+    font-family:"Bricolage Grotesque",system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .pag{max-width:680px;margin:0 auto;padding:30px 16px 72px}
+  header.topo{border-bottom:2px solid var(--tinta);padding-bottom:18px;margin-bottom:26px}
+  h1{font-size:clamp(26px,6vw,38px);line-height:1.08;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
+  .sub{color:var(--suave);font-size:14px;margin:0}
+  .quando{display:inline-block;background:var(--alertabg);color:var(--alerta);
+    border:1px solid var(--alerta);border-radius:999px;padding:4px 12px;
+    font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);
+    margin:34px 0 10px;font-weight:600}
+  .caixa{background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:16px}
+  .corpo{background:var(--papel);border:1px solid var(--linha);border-radius:12px;
+    padding:28px 26px;font-family:Newsreader,Georgia,serif;font-size:17.5px;line-height:1.62}
+  .corpo p{margin:0 0 16px}
+  .corpo ul{margin:0 0 18px;padding-left:0;list-style:none}
+  .corpo li{margin:0 0 9px;padding-left:26px;position:relative}
+  .corpo li::before{content:"✓";position:absolute;left:0;color:var(--acento);font-weight:700}
+  .corpo strong{font-weight:600}
+  .corpo a{color:var(--link)}
+  .corpo .oferta{background:var(--acentobg);border:1px solid var(--acento);border-radius:10px;
+    padding:16px 18px;margin:0 0 18px}
+  .corpo .oferta p:last-child{margin:0}
+  .corpo .cta{text-align:center;margin:26px 0}
+  .corpo .cta a{display:inline-block;background:var(--acento);color:var(--ctatexto);
+    text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;
+    font-size:16px;padding:14px 28px;border-radius:8px}
+  .corpo .ps{font-size:16px;color:var(--suave);border-top:1px solid var(--linha);
+    padding-top:16px;margin-top:22px}
+  .copiar{background:var(--tinta);color:var(--bg);border:0;font:inherit;font-size:14px;
+    font-weight:600;padding:9px 16px;border-radius:8px;cursor:pointer;margin-top:12px}
+  .copiar[data-feito="1"]{background:var(--acento)}
+  .ficha{display:grid;gap:1px;background:var(--linha);border:1px solid var(--linha);
+    border-radius:12px;overflow:hidden}
+  .ficha div{background:var(--papel);padding:11px 14px;display:flex;gap:12px;font-size:14px}
+  .ficha dt{color:var(--suave);flex:0 0 120px;margin:0}
+  .ficha dd{margin:0;flex:1;word-break:break-word;overflow-wrap:anywhere}
+  .ficha code{font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+  .obs{background:var(--alertabg);border:1px solid var(--alerta);color:var(--alerta);
+    border-radius:10px;padding:13px 15px;margin:14px 0 0;font-size:14px}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--linha);
+    color:var(--suave);font-size:13px}
+  footer a{color:var(--link)}
+</style>
+<style>
+  .indice{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+  .indice a{color:var(--link);font-weight:600;font-size:14px}
+  .email{margin-top:40px;padding-top:28px;border-top:2px solid var(--tinta)}
+  .h-email{font-size:clamp(22px,5vw,30px)}
+</style>
+<style>
+  .passo{margin-top:30px}
+  .passo h3{font-size:19px;margin:0 0 8px}
+  .msg{background:var(--papel);border:1px solid var(--linha);border-left:4px solid var(--acento);border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-family:Newsreader,Georgia,serif;font-size:17px;line-height:1.55}
+  .botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .botoes span{border:1px solid var(--acento);color:var(--acento);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+  .url{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere;margin-top:8px}
+  ul.lista{padding-left:20px;margin:6px 0}
+  ul.lista li{margin:4px 0}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--acentobg);color:var(--acento);border-radius:6px;padding:1px 6px}
+</style>
+</head>
+<body><div class="pag">
+<header class="topo"><span class="quando">Pra montar no ManyChat do Arthur</span>
+<h1>Fluxo: convite pra Imersão por palavra-chave</h1>
+<p class="sub">Quem comentar, responder story ou mandar no direct a palavra IMERSÃO recebe o convite. Leva uns 15 minutos pra montar.</p></header>
+
+<h2>Antes de começar</h2>
+<div class="caixa"><ul class="lista">
+<li>Fazer tudo num fluxo só, em <b>Automations &gt; New Automation</b>, com o nome <b>Imersão · palavra-chave IMERSÃO</b>.</li>
+<li>Criar as tags <span class="tag">imersao-interesse</span> e <span class="tag">aluno-a-nova-venda</span> se ainda não existirem (escrever exatamente assim).</li>
+<li>Não mexer nas automações que já existem. Se quiser usar a marcação no story, ver o passo 7.</li>
+</ul></div>
+
+<div class="passo"><h3>1. Gatilhos</h3><div class="caixa"><ul class="lista">
+<li><b>Comentário em post ou Reel</b>, em qualquer post, com a palavra <b>IMERSÃO</b> e também <b>IMERSAO</b> (sem til).</li>
+<li><b>Resposta ao story</b> com as mesmas palavras.</li>
+<li><b>Mensagem no direct</b> com as mesmas palavras.</li>
+</ul></div></div>
+
+<div class="passo"><h3>2. Resposta pública no comentário</h3>
+<p class="sub">Só no gatilho de comentário.</p>
+<div class="msg" id="m1">Te mandei os detalhes no direct 📩</div><button class="copiar" data-alvo="m1">Copiar texto</button></div>
+
+<div class="passo"><h3>3. Primeira mensagem no direct</h3>
+<div class="msg" id="m2">Oi! Que bom que você quer saber da Imersão 😊
+
+Antes de te mandar o link: você já é aluno do curso A Nova Venda?</div><button class="copiar" data-alvo="m2">Copiar texto</button>
+<div class="botoes"><span>Sim, sou aluno</span><span>Ainda não</span></div></div>
+
+<div class="passo"><h3>4a. Se clicar "Sim, sou aluno"</h3>
+<div class="caixa">Aplicar as tags <span class="tag">imersao-interesse</span> e <span class="tag">aluno-a-nova-venda</span>.</div>
+<div class="msg" id="m3">Então você tem uma condição só sua 🎁
+
+A *Imersão Oficina de Contratos* são 2 sábados ao vivo, 12 e 19/12, das 9h às 12h, pelo Zoom. O Arthur abre os documentos da sua operação na tela e revisa cláusula por cláusula com a Reforma.
+
+Na página, coloca o e-mail que você usou na compra do curso que o desconto de aluno entra sozinho. Vale até 05/12.</div><button class="copiar" data-alvo="m3">Copiar texto</button>
+<div class="botoes"><span>Garantir minha vaga</span></div>
+<p class="sub" style="margin-top:8px">Link do botão:</p><div class="url" id="u1">https://imersao.arthurthomazi.com.br/alunos/?utm_source=instagram&utm_medium=dm&utm_campaign=manychat-imersao</div><button class="copiar" data-alvo="u1">Copiar link</button></div>
+
+<div class="passo"><h3>4b. Se clicar "Ainda não"</h3>
+<div class="caixa">Aplicar a tag <span class="tag">imersao-interesse</span>.</div>
+<div class="msg" id="m4">A *Imersão Oficina de Contratos* são 2 sábados ao vivo, 12 e 19/12, das 9h às 12h, pelo Zoom.
+
+O Arthur abre os documentos da sua operação de locação e de venda na tela e revisa cláusula por cláusula: o que muda com a Reforma, com qual fundamento e como fica a redação. E tira as suas dúvidas ao vivo.
+
+O 1º lote vai até 05/12.</div><button class="copiar" data-alvo="m4">Copiar texto</button>
+<div class="botoes"><span>Ver a Imersão</span></div>
+<p class="sub" style="margin-top:8px">Link do botão:</p><div class="url" id="u2">https://imersao.arthurthomazi.com.br/?utm_source=instagram&utm_medium=dm&utm_campaign=manychat-imersao</div><button class="copiar" data-alvo="u2">Copiar link</button></div>
+
+<div class="passo"><h3>5. Lembrete</h3>
+<div class="caixa"><ul class="lista">
+<li>Depois do 4a e do 4b, colocar uma <b>espera (Smart Delay) de 20 horas</b>. Nunca mais de 24h: depois disso o Instagram não deixa mandar.</li>
+<li>Condição: só manda se a pessoa <b>não clicou</b> no botão.</li>
+<li>Usar o mesmo botão e o mesmo link do caminho dela (aluno ou não aluno).</li>
+</ul></div>
+<div class="msg" id="m5">Passando pra lembrar: as vagas do 1º lote da Imersão vão até 05/12. Qualquer dúvida, é só me responder aqui 😉</div><button class="copiar" data-alvo="m5">Copiar texto</button></div>
+
+<div class="passo"><h3>6. Testar e ligar</h3><div class="caixa"><ul class="lista">
+<li>Testar com um perfil que não seja o do Arthur: comentar IMERSÃO num post e conferir que chegou o direct, os botões e o link certo.</li>
+<li>Ligar o fluxo (Set Live) e avisar a Nathália que está no ar.</li>
+</ul></div></div>
+
+<div class="passo"><h3>7. Opcional: marcação no story</h3><div class="caixa">
+Existem três automações com o nome "Story Mention Reply". Antes de mexer em alguma, confirmar com a Nathália qual está ligada. A ideia é trocar a resposta por "Quer saber da Imersão?" com um botão que leva pro passo 3.
+</div></div>
+
+<p class="obs">Sem preço no direct, de propósito: o preço aparece só na página. E o fluxo só funciona se o Arthur chamar o público num story ou post do tipo "comenta IMERSÃO que eu te mando os detalhes".</p>
+
+<footer>Agência N · Arthur Thomazi · 02/12/2026</footer>
+</div>
+<script>
+document.querySelectorAll('.copiar').forEach(b=>b.addEventListener('click',async()=>{
+  const t=document.getElementById(b.dataset.alvo).innerText;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  const o=b.textContent;b.textContent='Copiado!';b.dataset.feito='1';setTimeout(()=>{b.textContent=o;b.dataset.feito=''},1600);
+}));
+</script>
+</body></html>
