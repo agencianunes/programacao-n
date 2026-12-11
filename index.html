@@ -108,7 +108,7 @@
 // cron atualiza a cada 15 min. O token de acesso viaja na URL desta página (?k=) e é
 // repassado na chamada: assim o repositório não guarda credencial nenhuma.
 (function () {
-  var API = 'https://mswojazoztzrmmuexwfw.supabase.co/functions/v1/programacao-json'
+  var API = 'https://dados.nathalianunes.com/functions/v1/programacao-json'
   var q = new URLSearchParams(location.search)
   var k = q.get('k') || ''
   var c = q.get('c') || 'arthur'
