@@ -41,6 +41,16 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;-
 .linkbox strong{color:var(--text)}
 .linkbox code{background:var(--bg-2);padding:2px 7px;border-radius:6px;font-size:13px;word-break:break-all}
 
+.grade{margin:14px 0 0;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.grade .tit{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);margin-bottom:10px}
+.grade ol{list-style:none;display:grid;gap:8px;counter-reset:mod}
+.grade ol li{font-size:14px;color:var(--muted);position:relative;padding-left:26px;counter-increment:mod}
+.grade ol li:before{content:counter(mod);position:absolute;left:0;top:-1px;width:18px;height:18px;border-radius:50%;background:var(--grad);color:#1B2418;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.grade ol li strong{color:var(--text)}
+.grade .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:6px}
+.grade .tag.ok{background:rgba(156,255,132,.18);color:var(--green)}
+.grade .tag.pend{background:rgba(255,138,138,.18);color:#ff8a8a}
+
 .passo{margin:26px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px var(--pad)}
 .passo h2{font-size:18px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:flex-start;gap:10px}
 .passo h2 .n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--grad);color:#1B2418;font-size:13px;font-weight:800}
@@ -71,17 +81,20 @@ code{background:var(--bg-2);padding:1px 6px;border-radius:5px;font-size:13.5px}
 <header>
   <span class="selo">Interno &middot; Agência N</span>
   <h1>Playbook do <span class="g">Suporte IA</span></h1>
-  <p class="sub">Arthur Thomazi &middot; separado por produto</p>
+  <p class="sub">Arthur Thomazi &middot; em produção no +55 31 9093-2444 (Grupo TNE)</p>
 </header>
 
 <div class="card">
-  <b>Ajustado em 17/12/2026 (pedido da Nathália)</b>
-  <p>Agora tem <strong>dois produtos vivos</strong> e "a aula não libera" sozinho não diz qual.
-  Passo zero da IA: identificar o produto antes de responder qualquer coisa de conteúdo, acesso
-  ou prazo. Se não der pra saber pela mensagem, ela pergunta ou pede nome + e-mail da compra.</p>
-  <p><strong>Ainda não existe</strong> consulta automática "esse telefone comprou o quê" dentro
-  do bot &mdash; isso exigiria plugar a Hotmart ao vivo na conversa, que é mudança de serviço,
-  não só de texto. Hoje ela pergunta ou pede nome + e-mail.</p>
+  <b>Em produção desde 17/12/2026</b>
+  <p><strong>Consulta automática de compra ligada.</strong> O bot cruza o telefone de quem
+  escreve (e qualquer e-mail citado na conversa) com a base real de vendas da Hotmart. Quando
+  acha, já sabe o produto, a data exata de fim de acesso e o e-mail usado na compra &mdash; sem
+  precisar perguntar.</p>
+  <p><strong>Grade de módulo e aula ligada.</strong> O bot sabe em qual módulo fica cada
+  assunto do A Nova Venda (8 módulos, 44 aulas) e da Imersão (módulo único, aula por sábado).</p>
+  <p><strong>"Não consigo acessar" com compra confirmada:</strong> antes de escalar, o bot
+  confere se o aluno está tentando logar com o mesmo e-mail da compra (é a causa mais comum) e
+  só passa pro time se a pessoa confirmar que já é o e-mail certo e mesmo assim não funciona.</p>
 </div>
 
 <div class="produto">
@@ -93,16 +106,38 @@ code{background:var(--bg-2);padding:1px 6px;border-radius:5px;font-size:13.5px}
     <div class="linkbox">
       <div><strong>Checkout:</strong> <code>pay.hotmart.com/A106227313P</code></div>
       <div><strong>Página de vendas:</strong> <code>acessoreforma.arthurthomazi.com.br</code></div>
-      <div><strong>Preço de tabela:</strong> R$ 2.497 à vista ou 10x de R$ 249,70 (cupom pode mudar, a IA confere antes de afirmar)</div>
+      <div><strong>Preço de tabela:</strong> R$ 2.497 à vista ou 10x de R$ 249,70 (cupom pode mudar, o bot confere antes de afirmar)</div>
       <div><strong>Formato:</strong> gravado (libera na hora que a compra é aprovada) + 2 plantões de tira-dúvidas ao vivo por mês (próximos: 21/12 e 18/01)</div>
+      <div><strong>Acesso:</strong> 1 ano a partir da compra &middot; <strong>Garantia:</strong> 7 dias</div>
+      <div><strong>Grupo de alunos:</strong> <code>chat.whatsapp.com/GMDGcRckJbYHePfvez211f</code></div>
+      <div><strong>Grupo de notícias da Reforma:</strong> <code>chat.whatsapp.com/HMz8uQOCmlnF2zjeaSFbT3</code></div>
     </div>
+
+    <div class="grade">
+      <div class="tit">Grade de módulos &middot; 8 módulos, 44 aulas</div>
+      <ol>
+        <li><strong>Comece por aqui</strong> &mdash; boas-vindas, apresentação do curso</li>
+        <li><strong>Aulas Ao Vivo</strong> (12) &mdash; o que é a Reforma; novo cliente + CIB; preço e captação; creditamento e honorários; documentos de venda; operação interna; regulamentação; locação; locador contribuinte; documentos de locação; temporada e condomínios; perspectivas do mercado</li>
+        <li><strong>Fundação</strong> (5) &mdash; apresentação; o que é a Reforma; variáveis do preço; o novo cliente; CIB</li>
+        <li><strong>Aplicação Prática</strong> (8) &mdash; captação; CIB e Valor de Referência; preço líquido/bruto; documentos de venda; honorários; creditamento; anúncio de imóveis; o que fazer agora</li>
+        <li><strong>Regulamento</strong> (5) &mdash; IBS/CBS; aspectos gerais, na captação, imóveis distintos, negociais</li>
+        <li><strong>Convidados</strong> (5) &mdash; Dr. Paulo Honório de Castro Júnior; João Lacerda (Instituto Rampa)</li>
+        <li><strong>Conteúdos Extras</strong> (3) &mdash; Due Diligence; Masterclass 28/10; redutor de ajuste e laudo</li>
+        <li><strong>Modelos</strong> (4) &mdash; documentos de locação e venda, kit de mapeamento do locador</li>
+      </ol>
+    </div>
+
     <div class="qa">
       <p class="q">A aula não aparece ainda na Hotmart, já comprei</p>
-      <p class="a">Libera assim que o pagamento é aprovado, não tem prazo de 48h aqui (isso é da Imersão). Se já pagou e não liberou, a IA escala.</p>
+      <p class="a">Libera assim que o pagamento é aprovado, não tem prazo de 48h aqui (isso é da Imersão). Primeiro o bot confere o e-mail de login; se já for o e-mail certo e mesmo assim não libera, escala.</p>
     </div>
     <div class="qa">
       <p class="q">Em qual módulo está um assunto específico?</p>
-      <p class="a">A IA não consegue consultar isso pela API nessa conta (bloqueio de permissão do token da Hotmart). Sempre escala em vez de inventar.</p>
+      <p class="a">O bot responde direto o nome do módulo (grade acima). Só escala se o assunto não bater com nenhum módulo.</p>
+    </div>
+    <div class="qa">
+      <p class="q">Tem grupo de WhatsApp de suporte?</p>
+      <p class="a">Sim, grupo de alunos + grupo de notícias (links acima). Se a compra já está confirmada pelo sistema, manda os dois direto, sem escalar. Sem confirmação, escala com nome + e-mail.</p>
     </div>
   </div>
 </div>
@@ -118,8 +153,18 @@ code{background:var(--bg-2);padding:1px 6px;border-radius:5px;font-size:13.5px}
       <div><strong>Página pública:</strong> <code>imersao.arthurthomazi.com.br</code></div>
       <div><strong>Link de desconto de aluno</strong> (confere e-mail da compra): <code>imersao.arthurthomazi.com.br/alunos/</code></div>
       <div><strong>Preço (conferido 15/12, muda por prazo):</strong> aluno R$ 397 até 19/12 9h, geral R$ 497</div>
-      <div><strong>Formato:</strong> gravado 1 ano, caderno de cláusulas, checklist, slides</div>
+      <div><strong>Formato:</strong> gravado 1 ano, caderno de cláusulas, checklist, slides &middot; <strong>Garantia:</strong> 7 dias</div>
+      <div><strong>Grupo de compradores:</strong> <code>sndflw.com/i/oficinacontratos</code></div>
     </div>
+
+    <div class="grade">
+      <div class="tit">Grade de módulos &middot; módulo "Imersão gravada"</div>
+      <ol>
+        <li><strong>Sábado 12/12</strong> &mdash; locação e fornecedores <span class="tag ok">já publicada</span></li>
+        <li><strong>Sábado 19/12</strong> &mdash; venda <span class="tag pend">sobe após o encontro</span></li>
+      </ol>
+    </div>
+
     <div class="qa">
       <p class="q">Fica gravado?</p>
       <p class="a">Sim, 1 ano de acesso.</p>
@@ -129,12 +174,12 @@ code{background:var(--bg-2);padding:1px 6px;border-radius:5px;font-size:13.5px}
       <p class="a">Não. Só ao vivo, no momento da imersão.</p>
     </div>
     <div class="qa">
-      <p class="q">A aula do sábado 12/12 ainda não subiu gravada</p>
-      <p class="a">Leva até 48h depois do encontro (prazo específico da Imersão). Passou disso, a IA escala.</p>
+      <p class="q">A aula do sábado 12/12 já saiu gravada?</p>
+      <p class="a">Sim, já está publicada na área de membros (ver grade acima). A do dia 19/12 sobe em até 48h depois do encontro ao vivo.</p>
     </div>
     <div class="qa">
       <p class="q">Tem grupo de WhatsApp?</p>
-      <p class="a">Sim, mas a IA não manda o link sozinha &mdash; confirma a compra (nome + e-mail) com o time antes.</p>
+      <p class="a">Sim (link acima). Se a compra da Imersão já está confirmada pelo sistema, o bot manda só esse link, direto, sem escalar (não junta com os links do A Nova Venda &mdash; são produtos diferentes). Sem confirmação, escala com nome + e-mail.</p>
     </div>
   </div>
 </div>
@@ -149,13 +194,14 @@ code{background:var(--bg-2);padding:1px 6px;border-radius:5px;font-size:13.5px}
 </ul>
 </div>
 
-<div class="passo"><h2><span class="n">2</span>O que a IA nunca faz</h2>
+<div class="passo"><h2><span class="n">2</span>O que o bot nunca faz</h2>
 <ul>
 <li>Nunca responde sobre conteúdo/acesso/prazo sem saber de qual produto é.</li>
 <li>Nunca inventa valor, cupom, prazo ou módulo que não está aqui.</li>
 <li>Nunca dá desconto por conta própria nem promete estorno.</li>
-<li>Nunca manda link de grupo sem confirmar a compra antes.</li>
-<li>Nunca responde em grupo (bloqueado na própria instância, e no texto dela também).</li>
+<li>Nunca manda link de grupo sem o sistema confirmar a compra antes (telefone ou e-mail batendo com venda aprovada).</li>
+<li>Nunca responde em grupo (bloqueado na própria instância, e no texto dele também).</li>
+<li>Nunca se apresenta como Arthur, Filipe, Josi ou Nathália.</li>
 </ul>
 </div>
 
@@ -163,17 +209,18 @@ code{background:var(--bg-2);padding:1px 6px;border-radius:5px;font-size:13.5px}
 <ul class="lista-escala escala">
 <li>Pessoa pede humano, ou é reclamação/reembolso fora do "pede à Hotmart".</li>
 <li>Não dá pra saber qual produto é, mesmo perguntando.</li>
-<li>Pergunta de módulo/aula específica (API bloqueada aqui).</li>
-<li>Valor ou prazo de campanha que ela não tem certeza do atual.</li>
-<li>Pedido de link de grupo de aluno.</li>
+<li>Pergunta de módulo/aula que não bate com nenhuma das duas grades.</li>
+<li>Valor ou prazo de campanha que o bot não tem certeza do atual.</li>
+<li>Pedido de link de grupo sem o sistema confirmar a compra.</li>
+<li>"Não consigo acessar" com compra confirmada, só depois de já ter conferido o e-mail de login com a pessoa e ela confirmar que é o certo.</li>
 </ul>
-<p class="sub" style="margin-top:14px">O que resolve direto, depois de identificar o produto:</p>
+<p class="sub" style="margin-top:14px">O que resolve direto, sem escalar:</p>
 <ul class="lista-escala resolve">
-<li>Pagamento, garantia de 7 dias, qual o link de cada produto, se fica gravado, pra onde manda nota fiscal.</li>
+<li>Pagamento, garantia de 7 dias, qual o link de cada produto, se fica gravado, pra onde manda nota fiscal, módulo/aula de cada produto, data exata de acesso, link de grupo quando a compra já está confirmada.</li>
 </ul>
 </div>
 
-<footer>Agência N &middot; Arthur Thomazi &middot; playbook do Suporte IA, ajustado 17/12/2026</footer>
+<footer>Agência N &middot; Arthur Thomazi &middot; playbook do Suporte IA, atualizado 17/12/2026</footer>
 </div>
 </body>
 </html>
